@@ -54,10 +54,9 @@
           "jsonpath": "$.version"
         },
         {
-          "type": "yaml",
+          "type": "generic",
           "path": "packages/*/apm.yml",
-          "glob": true,
-          "jsonpath": "$.version"
+          "glob": true
         }
       ]
     }

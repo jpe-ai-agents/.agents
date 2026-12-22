@@ -1,5 +1,5 @@
 name: diagrams
-version: 0.1.0
+version: 0.1.0 # x-release-please-version
 description: Animated HTML diagrams and draw.io files.
 author: JacobPEvans
 license: Apache-2.0
