@@ -69,7 +69,8 @@ production branch goes to `/promote-release`.
   silently returns nothing.
 
 **Claude project route:** run one project thread per repository instead of the
-local fan-out; see the shared `claude-projects.md` rule.
+local fan-out; see the
+[Claude projects rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/claude-projects.md).
 
 Command shapes live in **gh-cli-patterns**. List first, act second, and state
 the count before touching anything. Every `MERGE` verdict must pass the
@@ -115,8 +116,8 @@ count.
 - **Phase 5 — Validate (lead).** Wait for post-merge CI on the base with an
   event-driven monitor and attribute every result by timestamp. On a git-flow
   repo whose `develop` is ahead of `main` after merges, run `/promote-release`;
-  then run the repo's documented end-to-end or deploy check and move the
-  consumer deployment file per the promotion follow-through contract. A merge
+  then run the end-to-end or deploy check that the repo's `AGENTS.md` names,
+  and update the version pin in each repo that `AGENTS.md` lists as a consumer. A merge
   is not counted done until these validations pass; route a failure to FIX or
   ESCALATE and keep the round active.
 - **Phase 6 — Re-enter (lead).** Re-query open in-scope PRs and count those

@@ -90,7 +90,8 @@ runner-up** in the report.
 ## Writing to the tracker
 
 - **Comment only where the verdict requires it.** A hundred issues means a
-  hundred notifications; HOLD stays silent, and writes are capped per run.
+  hundred notifications; HOLD stays silent. Write to at most 25 issues per
+  run, unless the user sets another number, and list the rest under `Not swept`.
 - **Be idempotent.** Include a stable marker in sweep-authored comments and
   check for it before writing, so a re-run does not repeat itself.
 - **Closing comment** = restated claim + what was checked + which reality +
@@ -112,7 +113,7 @@ Issue Sweep — <scope>
   Escalated:  <id> — <question> → <decision>
   Plan target: <cluster>   Runner-up: <cluster>
   Not swept:  <caps, samples, read-only trackers>
-  Open before → after: <b> → <a>
+  Open before → after: <b> → <a>   (one line per tracker)
 ```
 
 ## Mechanics
@@ -123,7 +124,8 @@ Issue Sweep — <scope>
   [references/tracker-adapters.md](references/tracker-adapters.md).
 - Multi-tracker or multi-repo runs reuse `/pr-sweep`'s parallel protocol.
 - **Claude project route:** run one project thread per repository instead of the
-  local fan-out; see the shared `claude-projects.md` rule.
+  local fan-out; see the
+  [Claude projects rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/claude-projects.md).
 
 ## Related Skills
 

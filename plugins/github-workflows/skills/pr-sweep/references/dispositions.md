@@ -9,10 +9,11 @@ state for each round.
   time, author, linked tracker item, and any session id in the PR body or
   branch name. A session id has form `<runtime>-<host>-<8hex>`; a branch may
   use `<type>/<issue>-<sid8>-<slug>`.
-- **Local:** find clones under the workspace root:
+- **Local:** find clones under the workspace root. With no workspace root set,
+  record local evidence as unknown, never as "no clones":
 
   ```sh
-  find "$GIT_HOME" -maxdepth 5 -type d -name "$REPO_NAME" -not -path "*/.worktrees/*"
+  find "${GIT_HOME:?set the workspace root}" -maxdepth 5 -type d -name "$REPO_NAME" -not -path "*/.worktrees/*"
   ```
 
   In each clone, read `git worktree list --porcelain` and

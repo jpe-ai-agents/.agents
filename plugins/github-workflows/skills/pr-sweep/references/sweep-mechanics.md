@@ -181,8 +181,8 @@ follow-up. The phase boundary gates the write itself, so the race cannot
 happen rather than being discouraged.
 
 When a worker returns a `MERGE` verdict with the pinned head OID but cannot
-merge, the lead merges with `gh pr merge <n> --squash --match-head-commit <oid>`
-(merge method per `/merge-pr`), preserving invariant 2.
+merge, the lead runs `/merge-pr <n>` itself, after it confirms that the head
+still matches the pinned OID. `/merge-pr` picks the method.
 
 Rebasing a conflicted PR branch rewrites it (a force-push or
 `gh pr update-branch --rebase`). If the session's permission layer denies
