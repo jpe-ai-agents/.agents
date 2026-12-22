@@ -108,9 +108,12 @@ Sequence:
 1. **Capture the branch name first** — step 2 deletes the remote ref, so
    capture before that runs:
    `gh pr view <PR_NUMBER> --repo <owner>/<repo> --json headRefName --jq '.headRefName'`.
-   Then look for work that exists only here: `git log --oneline
-   origin/<branch>..<branch>` and `git status --short` in its worktree. If
-   either prints anything, stop and ask before step 2.
+   Then look for work that exists only here. Stop and ask before step 2 if any
+   of these holds:
+   - `git rev-parse --verify origin/<branch>` fails: nothing shows that the
+     local commits were ever pushed.
+   - `git log --oneline origin/<branch>..<branch>` prints a commit.
+   - `git status --short` in the branch's worktree prints a file.
 2. Close the PR and delete the remote branch in one call:
    `gh pr close <PR_NUMBER> --repo <owner>/<repo> --comment "<reason>" --delete-branch`.
 3. If the current worktree IS the captured branch's, switch to the repo's

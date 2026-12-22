@@ -56,7 +56,7 @@ the shell. Never print the token:
 
 ```bash
 # zammad_api <api path> [curl args]
-zammad_api() { p=${1}; shift; curl -sS \
+zammad_api() { p=${1}; shift; curl -sS --fail-with-body --max-time 20 \
   -H "Authorization: Token token=$ZAMMAD_HTTP_TOKEN" -H "Content-Type: application/json" \
   "$ZAMMAD_URL$p" "$@"; }
 zammad_api /tickets/search -G --data-urlencode limit=5 --data-urlencode expand=false \
@@ -64,6 +64,9 @@ zammad_api /tickets/search -G --data-urlencode limit=5 --data-urlencode expand=f
 zammad_api /tickets -X POST -d '<the step 4b ticket as JSON>'              # create
 zammad_api /tickets/<id> -X PUT -d '<fields>'                              # update / close
 ```
+
+A non-zero exit means the call failed: report it, and never count that search as
+empty or that ticket as created.
 
 See [tracker API traps](references/tracker-api-traps.md) before making Zammad API calls.
 
@@ -170,9 +173,8 @@ State explicitly, in one line, anything that was listed instead of created and w
 ### Before your session ends
 
 Any ticket you filed and cannot close yourself still needs a way to close
-without you. Its `resolved_when` must point at a real task or PR URL — not a
-promise to check later — so the review automation can close it once that
-target lands.
+without you. Its `resolved_when` must be one of the three forms in step 4b, never
+a promise to check later, so the review automation can close it.
 
 ## Related Skills
 

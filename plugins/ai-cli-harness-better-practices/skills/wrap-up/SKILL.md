@@ -77,11 +77,11 @@ so in the summary.
 - **A3. Record follow-ups.** Pass the follow-ups from the step 0 report to
   `track-followups`, which creates each one and returns its identifier. A
   follow-up that is only listed gets lost.
-- **A4. Next-session prompt.** If work remains, run `/goal` for its objective.
+- **A4. Next-session prompt.** If A3 recorded follow-ups, run `/goal` for them.
   Print the goal and its character count with the working directory, the plan
   path, the remaining work and full URLs. Refer to items from A3 by identifier.
   A tracker task is work to do and an incident ticket is an incident; never
-  relabel one as the other. If nothing remains, say so and invent nothing.
+  relabel one as the other. Without follow-ups, say so and invent nothing.
 
 For a handoff document, point the user to `/agentops:doc`; don't run it here.
 
