@@ -1,0 +1,15 @@
+name: homelab
+version: 0.1.0
+description: Proxmox, OpenTofu and Ansible operations for a homelab.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - git: parent
+      path: packages/core
+  mcp:
+    - name: splunkbase
+      registry: false
+      transport: http
+      url: https://api.splunkbase.splunk.com/mcp
