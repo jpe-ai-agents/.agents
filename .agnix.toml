@@ -1,0 +1,4 @@
+# CC-SK-006 wants every workflow skill to be typed only. The shared agent
+# instructions have agents start ship and promote-release themselves.
+[rules]
+disabled_rules = ["CC-SK-006"]
