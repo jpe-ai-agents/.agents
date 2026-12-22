@@ -4,7 +4,7 @@ description: Search real code across ~1M public GitHub repos via grep.app — us
 license: Apache-2.0
 metadata:
   version: 1.0.0
-  author: dryvist homelab
+  author: JacobPEvans
   hermes: '{"category":"research","tags":["search","github","prior-art","code-reuse"]}'
 ---
 

@@ -4,7 +4,7 @@ description: "Points to the secrets-separation rule, the one statement of the se
 license: Apache-2.0
 metadata:
   version: 2.0.0
-  author: dryvist homelab
+  author: JacobPEvans
   hermes: '{"category":"security","related_skills":[],"tags":["openbao","secrets","credentials","approle"]}'
 ---
 

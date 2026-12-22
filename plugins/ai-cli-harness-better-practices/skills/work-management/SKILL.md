@@ -5,7 +5,7 @@ description: "Start work from a tracker card, rank a card or epic, or run the we
 license: Apache-2.0
 metadata:
   version: "1.0.0"
-  author: "dryvist homelab"
+  author: JacobPEvans
   hermes: '{"category":"workflow","related_skills":["track-followups","wrap-up"],"tags":["tracking","planning","prioritization"]}'
 ---
 
