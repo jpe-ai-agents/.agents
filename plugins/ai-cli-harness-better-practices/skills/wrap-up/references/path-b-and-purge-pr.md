@@ -97,7 +97,7 @@ Wrap-Up Summary (incomplete)
 
 ## Focused Mode: Purge a Specific PR
 
-Invoke as `/wrap-up purge-pr <PR_NUMBER>` to close one PR and atomically
+Invoke as `/wrap-up purge-pr <PR_NUMBER>` to close one PR and
 purge all local state for its branch. **Bypasses Step 0 and both paths above.**
 Use when you know a PR should be closed (obsolete duplicate, workaround
 anti-pattern, abandoned work) and you want the local trace gone in one
@@ -108,6 +108,9 @@ Sequence:
 1. **Capture the branch name first** — step 2 deletes the remote ref, so
    capture before that runs:
    `gh pr view <PR_NUMBER> --repo <owner>/<repo> --json headRefName --jq '.headRefName'`.
+   Then look for work that exists only here: `git log --oneline
+   origin/<branch>..<branch>` and `git status --short` in its worktree. If
+   either prints anything, stop and ask before step 2.
 2. Close the PR and delete the remote branch in one call:
    `gh pr close <PR_NUMBER> --repo <owner>/<repo> --comment "<reason>" --delete-branch`.
 3. If the current worktree IS the captured branch's, switch to the repo's

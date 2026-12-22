@@ -86,8 +86,8 @@ incidents: ask-clerk zammad:  "List open tickets about <distinctive phrase>."
 ```
 
 A match means **update it** — add a comment carrying the new evidence — rather than
-creating a near-duplicate. When the search could not run, still create the item but
-mark it `[dedup not checked — tracker unavailable this session]`. Never present an
+creating a near-duplicate. When only the search failed and the destination still takes
+new items, create the item and mark it `[dedup not checked — tracker unavailable this session]`. Never present an
 unchecked list as deduplicated.
 
 ### 3. Resolve the destination project

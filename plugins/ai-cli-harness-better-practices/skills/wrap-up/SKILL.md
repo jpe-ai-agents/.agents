@@ -47,14 +47,18 @@ default_branch=${default_branch#origin/}
 if [ -z "$default_branch" ]; then
   echo "UNKNOWN: default branch not resolved"
 elif [ "$default_branch" = develop ]; then
-  git fetch origin develop main && git log --oneline origin/main..origin/develop
+  if git fetch origin develop main; then
+    git log --oneline origin/main..origin/develop
+  else
+    echo "UNKNOWN: fetch failed"
+  fi
 else
   echo "trunk repository: nothing to promote"
 fi
 ```
 
 - Keep this in one block: variables don't survive into the next command.
-- `UNKNOWN`, or a failed fetch, is not "clean". The plan stays incomplete until
+- `UNKNOWN` is not "clean". The plan stays incomplete until
   the promotion state is known.
 - This session's commits in the log still wait for their promotion into `main`.
   Follow them with `/promote-release`; until they land, take path B.

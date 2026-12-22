@@ -44,7 +44,7 @@ Give the chosen skill these rules as constraints. If its output breaks one, run 
 Measure exactly what will be pasted. A UTF-8 locale is required, because `wc -m` counts bytes under `C`:
 
 ```bash
-LC_ALL=en_US.UTF-8 wc -m <<'GOAL_EOF'
+LC_ALL=C.UTF-8 wc -m <<'GOAL_EOF'
 <the goal text, verbatim>
 GOAL_EOF
 ```
