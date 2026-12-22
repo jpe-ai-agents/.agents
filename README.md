@@ -30,7 +30,7 @@ installed files. Every package below brings `core` with it.
 | `security` | GitHub Actions that run AI agents, and agent instructions |
 | `diagrams` | Animated HTML diagrams and draw.io files |
 | `web` | Visual design for web interfaces |
-| `homelab` | Proxmox, OpenTofu and Ansible operations; Splunkbase MCP server |
+| `homelab` | Proxmox, OpenTofu and Ansible operations |
 | `ai` | Model routing, Hugging Face and Langfuse; code search MCP server |
 | `authoring` | Writing, checking and trimming skills and instruction files |
 | `plugins` | Building Claude Code plugins, hooks, commands and MCP servers |
