@@ -1,0 +1,17 @@
+{
+  "name": "ai-delegation",
+  "version": "0.1.0",
+  "description": "Delegate work to other AI models: orchestration for a premium session, one-command calls to a fast model, and coding jobs in a public sandbox.",
+  "author": {
+    "name": "JacobPEvans"
+  },
+  "repository": "https://github.com/jpe-ai-agents/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "delegation",
+    "orchestration",
+    "subagent",
+    "llm-router",
+    "sandbox"
+  ]
+}
