@@ -9,7 +9,7 @@ For one repository, with
 [Agent Package Manager](https://microsoft.github.io/apm/):
 
 ```bash
-apm install jpe-ai-agents/agent-skills/packages/core#main
+apm install jpe-ai-agents/agent-skills/packages/core#v0
 ```
 
 For every Claude Code session:
@@ -46,7 +46,7 @@ installed files. Every package below brings `core` with it.
 
 ## Configuration
 
-- **Version:** `#main` follows the default branch. The lockfile that
+- **Version:** `#v0` follows the newest 0.x release. The lockfile that
   `apm install` writes records the exact commit.
 - **Tools:** the repository that installs a package sets
   `targets: [claude, codex]` in its own `apm.yml`. The packages here set none.
