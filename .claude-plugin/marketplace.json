@@ -1,0 +1,25 @@
+{
+  "name": "jpe-agent-skills",
+  "owner": {
+    "name": "JacobPEvans",
+    "email": "20714140+JacobPEvans@users.noreply.github.com"
+  },
+  "description": "Agent skills for GitHub pull requests, sessions, delegation, OpenBao and homelab monitoring, plus language servers for Nix, OpenTofu and YAML.",
+  "plugins": [
+    {
+      "name": "estate-lsp",
+      "source": "./plugins/estate-lsp",
+      "description": "Language servers for Nix, OpenTofu/Terraform and YAML: diagnostics after each edit and code navigation. Expects nixd, terraform-ls and yaml-language-server on PATH."
+    },
+    {
+      "name": "homelab-ops",
+      "source": "./plugins/homelab-ops",
+      "description": "Read system state from monitoring before you probe a host."
+    },
+    {
+      "name": "openbao",
+      "source": "./plugins/openbao",
+      "description": "Find and use credentials in OpenBao: path grammar, access classes and the rules for fetching or moving a credential."
+    }
+  ]
+}

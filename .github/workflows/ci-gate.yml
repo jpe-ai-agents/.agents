@@ -1,0 +1,47 @@
+---
+name: CI Gate
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: ci-gate-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate skills
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Run the pre-commit hooks
+        run: |
+          # renovate: datasource=pypi depName=pre-commit
+          PRE_COMMIT_VERSION="4.7.0"
+          pipx run "pre-commit==${PRE_COMMIT_VERSION}" run --all-files --show-diff-on-failure
+      - name: Validate the catalog and every plugin
+        run: |
+          # renovate: datasource=npm depName=@anthropic-ai/claude-code
+          CLAUDE_CODE_VERSION="2.1.354"
+          for path in . plugins/*/; do
+            npx --yes "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}" plugin validate "$path"
+          done
+
+  gate:
+    needs: [validate]
+    if: ${{ !cancelled() }}
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: write
+    uses: JacobPEvans/.github/.github/workflows/_ci-gate.yml@v1
+    with:
+      profile: docs
+      caller_jobs: ${{ toJSON(needs) }}

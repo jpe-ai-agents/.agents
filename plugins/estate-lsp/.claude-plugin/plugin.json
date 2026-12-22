@@ -1,0 +1,18 @@
+{
+  "name": "estate-lsp",
+  "version": "0.1.0",
+  "description": "Language servers for Nix, OpenTofu/Terraform and YAML: diagnostics after each edit and code navigation. Expects nixd, terraform-ls and yaml-language-server on PATH.",
+  "author": {
+    "name": "JacobPEvans"
+  },
+  "repository": "https://github.com/jpe-ai-agents/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "lsp",
+    "diagnostics",
+    "nix",
+    "opentofu",
+    "terraform",
+    "yaml"
+  ]
+}
