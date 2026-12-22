@@ -1,6 +1,6 @@
 {
   "name": "ai-delegation",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Delegate work to other AI models: orchestration for a premium session, one-command calls to a fast model, and coding jobs in a public sandbox.",
   "author": {
     "name": "JacobPEvans"

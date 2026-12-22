@@ -1,5 +1,5 @@
 name: core
-version: 0.1.0 # x-release-please-version
+version: 0.1.1 # x-release-please-version
 description: Pull request stacks and pre-commit setup, for every repository.
 author: JacobPEvans
 license: Apache-2.0

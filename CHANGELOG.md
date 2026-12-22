@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/jpe-ai-agents/agent-skills/compare/v0.1.0...v0.1.1) (2026-12-22)
+
+
+### Bug Fixes
+
+* **homelab:** leave the Splunkbase server out of the package ([#13](https://github.com/jpe-ai-agents/agent-skills/issues/13)) ([eb9c8c7](https://github.com/jpe-ai-agents/agent-skills/commit/eb9c8c7cbcdd05e769b23487d6bd9d4fe3ef66af))
+
 ## 0.1.0 (2026-12-22)
 
 
