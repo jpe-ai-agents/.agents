@@ -282,3 +282,5 @@ The quoted `'EOF'` stops shell expansion. The same pattern works for
 ## Related Skills
 
 - **pr-standards** (github-workflows) — PR creation guards, issue linking
+- **github-actions-silent-failures** (github-workflows) — checks that never report
+- **shared-workflow-org-refs** (github-workflows) — references to shared workflows

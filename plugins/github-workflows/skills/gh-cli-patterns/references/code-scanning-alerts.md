@@ -10,7 +10,7 @@ cscount() {  # argument: <OWNER>/<REPO>
     printf '%s\n' "$out"; return 0
   fi
   case "$out" in
-    *"must be enabled"*|*"no analysis found"*|*"HTTP 404"*) echo 0; return 0 ;;
+    *"must be enabled"*|*"no analysis found"*) echo 0; return 0 ;;
     *) printf 'ALERT COUNT UNKNOWN: %s\n' "$out" >&2; return 1 ;;
   esac
 }
@@ -25,15 +25,17 @@ gh api "repos/<OWNER>/<REPO>/code-scanning/alerts?state=open&per_page=100" \
 gh api repos/<OWNER>/<REPO>/code-scanning/alerts/<ALERT_NUMBER> --jq '.rule.help'
 ```
 
-**Never collapse every error to `0`.** Two very different conditions both return
-**HTTP 403**, so branch on the message, not the status code:
+**Never collapse every error to `0`.** The same status code covers very different
+conditions, so branch on the message:
 
 | Message | Meaning | Correct result |
 | --- | --- | --- |
 | `Code Security must be enabled...` | Scanning is off — there are genuinely no alerts | `0` |
+| `no analysis found` (404) | Scanning is on and has no results yet | `0` |
 | `Resource not accessible by integration` | The token lacks the scope — the query answered nothing | **fail loudly** |
+| `Not Found` (404) | The repository is missing, or the token can't see it | **fail loudly** |
 
-Treating the second as `0` turns a missing permission into a clean bill of
+Treating either of the last two as `0` turns a missing permission into a clean bill of
 health, which is how an unreviewed PR passes an alert gate.
 
 A 403 here is a credential problem, not a repository problem:
@@ -48,8 +50,8 @@ reports whether the analysis passed, though not the individual alerts:
 
 ```bash
 gh pr view <PR_NUMBER> --repo <OWNER>/<REPO> --json statusCheckRollup \
-  --jq '[.statusCheckRollup[]? | select(.name|test("CodeQL|Analyze"))
-         | "\(.name)=\(.conclusion // .status)"] | join(" ")'
+  --jq '[.statusCheckRollup[]? | select((.name // .context)|test("CodeQL|Analyze"))
+         | "\(.name // .context)=\(.conclusion // .state // .status)"] | join(" ")'
 ```
 
 Absence of a CodeQL check does not prove code scanning is disabled: it is often

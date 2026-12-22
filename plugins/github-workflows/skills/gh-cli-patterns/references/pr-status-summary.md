@@ -85,7 +85,8 @@ gh pr view <PR_NUMBER> --json url --jq '.url'
 gh api graphql -f query='
   query($owner:String!,$repo:String!){
     repository(owner:$owner,name:$repo){
-      pullRequests(states:OPEN,first:50){
+      pullRequests(states:OPEN,first:100){
+        pageInfo{hasNextPage}
         nodes{
           number url title mergeable reviewDecision mergeStateStatus isDraft
           commits(last:1){nodes{commit{statusCheckRollup{
@@ -97,6 +98,8 @@ gh api graphql -f query='
     }
   }' -f owner=<OWNER> -f repo=<REPO>
 ```
+
+When `pullRequests.pageInfo.hasNextPage` is `true`, say that the list stops at 100.
 
 For org-wide mode, run once per repo from Phase 1 discovery, replacing `<OWNER>`/`<REPO>`.
 
