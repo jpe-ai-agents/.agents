@@ -16,7 +16,7 @@ For every Claude Code session:
 
 ```bash
 claude plugin marketplace add jpe-ai-agents/agent-skills
-claude plugin install homelab-ops@jpe-agent-skills
+claude plugin install github-workflows@jpe-agent-skills
 ```
 
 ## Usage
@@ -37,6 +37,9 @@ installed files. Every package below brings `core` with it.
 
 | Claude Code plugin | What it covers |
 | --- | --- |
+| `github-workflows` | Pull requests from commit to merge, promotion and cleanup |
+| `ai-cli-harness-better-practices` | Goals, follow-ups and session wrap-up |
+| `ai-delegation` | Handing work to other models |
 | `openbao` | Finding credentials in OpenBao by path |
 | `homelab-ops` | Reading system state from monitoring first |
 | `estate-lsp` | Language servers for Nix, Terraform and YAML |

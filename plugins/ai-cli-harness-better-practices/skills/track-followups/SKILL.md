@@ -4,7 +4,7 @@ description: "Record triaged follow-up work where it'll be seen: create the item
 license: Apache-2.0
 metadata:
   version: "1.2.0"
-  author: "dryvist homelab"
+  author: JacobPEvans
   hermes: '{"category":"workflow","related_skills":["wrap-up"],"tags":["tracking","followups","triage"]}'
 ---
 

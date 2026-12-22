@@ -4,7 +4,7 @@ description: Use before you spend on a hosted model behind the router. Covers cu
 license: MIT
 metadata:
   version: 1.0.0
-  author: ai-delegation maintainers
+  author: JacobPEvans
   hermes: '{"category":"research","related_skills":["fast-subagent"],"tags":["openrouter","models","pricing","budget","egress"]}'
 ---
 

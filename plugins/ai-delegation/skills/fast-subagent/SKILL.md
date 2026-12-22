@@ -4,7 +4,7 @@ description: Use for any routine step whose result you can check, all session lo
 license: MIT
 metadata:
   version: 1.0.0
-  author: ai-delegation maintainers
+  author: JacobPEvans
   hermes: '{"category":"research","related_skills":["openrouter-models","premium-agent-orchestration"],"tags":["delegation","routing","cost","local"]}'
 ---
 
