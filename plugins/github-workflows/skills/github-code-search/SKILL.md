@@ -62,7 +62,7 @@ The server is keyless and stateless, so there is no auth step and nothing to rot
 
 ## Fallback — keyless alternatives
 
-**MCP endpoint (primary)** — when the standalone grep MCP server is not available:
+**MCP endpoint** — when the standalone grep MCP server is not available:
 
 ```bash
 curl -s -X POST https://mcp.grep.app \
@@ -81,7 +81,7 @@ curl -s 'https://sourcegraph.com/.api/graphql' \
   -d '{"query":"query{search(query:\"fetchGitTree case:yes\"){results{...on FileMatch{file{path}}}}}"}'
 ```
 
-Sourcegraph defaults to case-insensitive; prefix a query with `case:yes` for parity with grep.app.
+Sourcegraph defaults to case-insensitive; add `case:yes` to a query for parity with grep.app.
 Never put hostnames, credentials, or customer names in any query.
 
 ## Working the query

@@ -81,9 +81,12 @@ re-confirm:
 ```bash
 git fetch origin <branch> <default>
 git merge-base --is-ancestor origin/<branch> origin/<default>
+git rev-parse origin/<branch>
 ```
 
-Skip and report if it no longer holds. Otherwise: `git push origin --delete
+Delete only when the ancestor check passes, or when the printed tip equals the
+`headRefOid` of the merged PR. The ancestor check fails for every squash-merged
+branch. Skip and report if neither holds. Otherwise: `git push origin --delete
 <branch>`.
 
 ## Cross-Repo Operating Modes

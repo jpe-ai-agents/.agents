@@ -65,8 +65,8 @@ Fixes that touch different files can run in parallel through
   is open.
 - **`BEHIND` or conflicts**: sync the branch as the
   [Git Town rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/git-flow.md)
-  says and resolve conflicts locally. Leave a `promote/<version>` PR to
-  `/promote-release`.
+  says and resolve conflicts locally.
+- **`promote/<version>` PR**: stop. `/promote-release` owns it.
 
 ### 2.3 Fix CI failures
 
