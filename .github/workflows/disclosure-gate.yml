@@ -20,4 +20,7 @@ jobs:
       contents: read
       pull-requests: read
     uses: JacobPEvans/.github/.github/workflows/_disclosure-gate.yml@v1
-    secrets: inherit
+    secrets:
+      GITLEAKS_PRIVATE_CONFIG: ${{ secrets.GITLEAKS_PRIVATE_CONFIG }}
+      GITLEAKS_LICENSE_KEY: ${{ secrets.GITLEAKS_LICENSE_KEY }}
+      DISCLOSURE_DENYLIST: ${{ secrets.DISCLOSURE_DENYLIST }}
