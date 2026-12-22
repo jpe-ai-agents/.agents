@@ -51,8 +51,8 @@ curl -fsS --max-time 15 https://openrouter.ai/api/v1/models | jq '
 Free variants: `.data[] | select(.id | endswith(":free")) | .id`. Rankings on the
 web are opinion; use the catalog for price and context length.
 
-**The catalog isn't what the router serves.** The router's own `/model/info` lists
-that. Never write a model id or a price into a rule, skill, doc or config; the
+**The catalog isn't what the router serves.** `GET /model/info` on
+the router (`LLM_ROUTER_URL`) lists that. Never write a model id or a price into a rule, skill, doc or config; the
 router's entry is the only copy.
 
 ## Request a model that isn't served

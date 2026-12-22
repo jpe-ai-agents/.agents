@@ -7,7 +7,7 @@ description: Check or refresh the inventory that OpenTofu publishes for the Ansi
 
 A `tofu-proxmox` apply publishes the inventory by itself. How it works, and what
 stops a publish, is in that repository's
-[INVENTORY_PUBLISHING.md](https://github.com/dryvist/tofu-proxmox/blob/main/docs/INVENTORY_PUBLISHING.md).
+[INVENTORY_PUBLISHING.md](https://github.com/dryvist/tofu-proxmox/blob/v3/docs/INVENTORY_PUBLISHING.md).
 
 **Never build an inventory by hand** from `tofu output`, and never edit the
 published object. Both skip the schema checks.

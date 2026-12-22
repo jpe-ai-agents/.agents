@@ -16,14 +16,16 @@ tofu-proxmox                 guests, networks, storage
 ```
 
 1. **Preview everything first.** OpenTofu: a plan with `-target` set to the
-   modules that change (`terrakube-ops`). Ansible: `ansible-playbook
+   modules that change plus `aws_s3_object.ansible_inventory`, which publishes the
+   inventory (`terrakube-ops`). Ansible: `ansible-playbook
    --syntax-check`, then the Semaphore preview (`semaphore-converge`). These
    playbooks aren't safe in check mode, so never use `--check`.
 2. **Apply OpenTofu.** Then confirm that the inventory was published
    (`sync-inventory`). Ansible waits for it.
 3. **Converge Ansible** in the order above. Repositories on the same level can run
    together.
-4. **A phase fails?** Stop everything below it. The rest continues.
+4. **A phase fails?** Stop every phase below it. A repository on the same level
+   may finish.
 5. **Report** the state of each repository.
 
 Terrakube and Ansible each fetch their own short-lived OpenBao credentials. Never
