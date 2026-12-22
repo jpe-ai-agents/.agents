@@ -1,0 +1,17 @@
+{
+  "name": "github-workflows",
+  "version": "0.1.0",
+  "description": "GitHub pull requests from first commit to promotion: ship, finalize, review threads, merge, sweep, branch cleanup, code search and silent Actions failures.",
+  "author": {
+    "name": "JacobPEvans"
+  },
+  "repository": "https://github.com/jpe-ai-agents/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "github",
+    "pull-request",
+    "code-review",
+    "merge",
+    "github-actions"
+  ]
+}
