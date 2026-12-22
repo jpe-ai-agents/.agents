@@ -1,5 +1,5 @@
 name: homelab
-version: 0.1.0 # x-release-please-version
+version: 0.1.1 # x-release-please-version
 description: Proxmox, OpenTofu and Ansible operations for a homelab.
 author: JacobPEvans
 license: Apache-2.0

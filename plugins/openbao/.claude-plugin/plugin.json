@@ -1,6 +1,6 @@
 {
   "name": "openbao",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Find and use credentials in OpenBao: path grammar, access classes and the rules for fetching or moving a credential.",
   "author": {
     "name": "JacobPEvans"
