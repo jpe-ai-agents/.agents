@@ -11,8 +11,8 @@ metadata:
 # OpenBao Secrets Access
 
 The secrets method has one home: the on-demand agent rule
-`secrets-separation.md`, shipped with the shared agent instructions under
-`rules/on-demand/`. Read that rule before you create, move, grant or consume
+[`secrets-separation.md`](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/secrets-separation.md),
+shipped with the shared agent instructions under `rules/on-demand/`. Read that rule before you create, move, grant or consume
 any credential. It covers:
 
 - the path grammar and the zone mounts, and the placement test;
