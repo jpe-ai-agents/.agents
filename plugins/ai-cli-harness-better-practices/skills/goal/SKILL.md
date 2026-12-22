@@ -1,6 +1,10 @@
 ---
 name: goal
-description: "Emit a /goal line for the work in flight, under 4000 chars. Derives focus from the session, then runs goal-prompt, or /agentops:craft-goal for multi-experiment campaigns."
+description: >-
+  Writes a /goal line for the work in flight, under 4,000 characters, from the
+  session's own context. Use when planning ends or the user asks for a goal
+  line. Runs goal-prompt, or /agentops:craft-goal for a campaign of
+  experiments.
 ---
 
 # Goal

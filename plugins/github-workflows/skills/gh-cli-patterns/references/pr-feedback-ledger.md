@@ -87,13 +87,12 @@ If the review comment includes
 `⚠️ Review coverage: The following files were not included in this review because of the token budget:`,
 use exactly the following file list as the required second-review scope.
 
-- For the maintainer's own setup, follow the
-  [delegation-ladder skill](../../../../jpe-ai-delegation/skills/delegation-ladder/SKILL.md)
-  to check eligibility and submit a bounded independent review of those files.
+- For the maintainer's own setup, follow the `delegation-ladder` skill
+  (jpe-ai-delegation plugin) to check eligibility and submit a bounded independent review of those files.
   The executor must return findings only; it does not edit files or post to GitHub.
 - If the repository is private, is not eligible, or that executor is unavailable, use the
-  router `review-private` role through the
-  [fast-subagent skill](../../../../ai-delegation/skills/fast-subagent/SKILL.md).
+  router's `review-private` role through the `fast-subagent` skill
+  (ai-delegation plugin).
   Never send private-repository content to an ineligible executor.
 
 Post the second-review result as one PR comment. Treat that designated report
@@ -125,8 +124,7 @@ EOF
 
 For every `CHANGES_REQUESTED` review, answer its body, then request that
 reviewer again and notify the operator. Use the harness `PushNotification`
-tool where available (the [attention-notify plugin](../../../../attention-notify/README.md)
-raises the local banner); otherwise include the notification in the final report.
+tool where available; otherwise include the notification in the final report.
 Never dismiss a review.
 
 If a `CHANGES_REQUESTED` review has an empty body, answer the submitted review

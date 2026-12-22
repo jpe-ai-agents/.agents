@@ -1,12 +1,10 @@
 # Path B (incomplete) and purge-pr focused mode
 
-Reference detail for `wrap-up`. Loaded on demand — most invocations take
-Path A and never need this file.
+Loaded by `wrap-up` for path B and `purge-pr`.
 
 ## Small-model extraction prompt
 
-Short imperatives, explicit schema, hard STOP — used by "Delegate the bulk
-read" in the core skill file:
+Used by "Hand off the bulk read" in the skill:
 
 ```text
 Extract items from the input. Do not explain. Do not advise. Do not decide.
@@ -19,10 +17,6 @@ Rules:
 ```
 
 ## Path B — Resume blocks (plan incomplete)
-
-Skip Path A entirely. Skipping is intentional: `/prune-branches` deletes stale
-worktrees, which would delete the in-flight worktree the user needs to resume
-in.
 
 ### B1. Group remaining items
 
@@ -68,8 +62,7 @@ Resume prompt:
 <Self-contained prompt for this block. Must include:
  - Goal statement and measured character count from `/goal`
  - Plan file path so the new session can re-enter plan mode against it:
-   ~/.claude/plans/<slug>.md (use the resolved absolute path emitted by the
-   plan-mode system reminder, not this literal example)
+   the absolute path that the plan-mode system reminder gives
  - Exact remaining checklist items with plan-file line numbers
  - Any TaskList task IDs still pending and their subjects
  - Relevant file paths from the plan
@@ -125,7 +118,4 @@ Sequence:
    branch, then `git worktree remove <path>` if present, and
    `git branch -D <branch>`.
 
-Closes the gap where `gh pr close --delete-branch` removes only the remote
-branch and leaves the local branch + worktree behind. Reuses the
-worktree-removal command shape from `/troubleshoot-worktree` and aligns with
-`/prune-branches`'s post-removal state.
+`gh pr close --delete-branch` alone leaves the local branch and worktree behind.

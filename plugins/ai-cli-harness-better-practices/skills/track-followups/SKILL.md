@@ -19,11 +19,13 @@ items arrive untriaged, run `/agentops:triage` on each one first.
 
 ## Routing
 
-| Kind of item | Destination | Why |
-| --- | --- | --- |
-| Work to be done — defects, features, chores, tech debt, side quests | **Your issue tracker** (Vikunja) | It is a task; it belongs on the board with everything else |
-| Incidents — outages, anomalies, RCA-worthy events, security findings, weaknesses | **The incident system of record** (Zammad) | Incidents need a lifecycle, an audit trail, and a place that is not public |
-| Small enough to finish next session (roughly 1–3 tasks) | The next-session prompt | Tracking it would be overhead; it is about to be done |
+- Work to be done — defects, features, chores, tech debt, side quests: **Your issue tracker**
+  (Vikunja). Why: It is a task; it belongs on the board with everything else.
+- Incidents — outages, anomalies, RCA-worthy events, security findings, weaknesses: **The incident
+  system of record** (Zammad). Why: Incidents need a lifecycle, an audit trail, and a place that is
+  not public.
+- Small enough to finish next session (roughly 1–3 tasks): The next-session prompt. Why: Tracking it
+  would be overhead; it is about to be done.
 
 ### GitHub issues are never created
 
@@ -54,7 +56,7 @@ the shell. Never print the token:
 
 ```bash
 # zammad_api <api path> [curl args]
-zammad_api() { p=$1; shift; curl -sS \
+zammad_api() { p=${1}; shift; curl -sS \
   -H "Authorization: Token token=$ZAMMAD_HTTP_TOKEN" -H "Content-Type: application/json" \
   "$ZAMMAD_URL$p" "$@"; }
 zammad_api /tickets/search -G --data-urlencode limit=5 --data-urlencode expand=false \
@@ -109,8 +111,8 @@ ask-clerk vikunja: "Create a task in project <name>. Title: <imperative, specifi
 The task exists only when the reply has `status` `ok` and a `readback`; report the id
 from `ids`.
 
-Title rules: imperative and specific enough to act on cold — "Fix stale
-`agent-validated` status after a force-push", not "CI thing". Description carries
+Title rules: imperative and specific enough to act on cold — "Rerun the release
+check after a force-push", not "CI thing". Description carries
 the context the next reader will not have, and the origin URL so the trail is
 navigable both ways.
 
@@ -128,17 +130,14 @@ resolved_when: probe:<bounded query the reviewer can re-run>
 ```
 
 ```text
-mcp__zammad__zammad_create_ticket {
-  title:   "<what happened or what is weak — specific, not a category>",
-  group:   "<the incident group this Zammad install uses>",
-  article: { body: "<the type: / resolved_when: block above, then the full
-                      narrative — timeline, hosts, what depended on what>" },
-  tags:    ["type:<outage|weakness|hygiene>"]
-}
+ask-clerk zammad: "Create a ticket in group <incident group>. Title: <what happened
+  or what is weak, not a category>. Body: <the type: and resolved_when: block above,
+  then the full narrative>. Tag: type:<outage|weakness|hygiene>.
+  detection_method: <value>. source_issue: <URL>."
 ```
 
-Then set these fields — inline on create if the tool accepts them, otherwise
-follow with `PUT /tickets/<id>` through the same `zammad_api` helper:
+Always state these two fields. With the clerk off, send the same content through
+the `zammad_api` helper:
 
 - `detection_method`: `probe` | `user-report` | `alert` | `agent` | `other`
   — a Claude session filing its own finding uses `agent`.
@@ -155,7 +154,7 @@ Closure differs by `type`, and it is never "looks fixed":
 | `weakness` | the linked PR merges or the linked task is done | verify the link, then close |
 | `hygiene` | its `ttl` elapses | move to **pending close** (`state_id: 6` + `pending_time`) at the ttl — never straight to `closed` on "probably fine" |
 
-Every close sets `root_cause` in the same `PUT`, whichever type it is.
+Every close sets `root_cause` in the same request, whichever type it is.
 
 For plain work items with no incident shape, use step 4 (Vikunja) instead —
 this step is for the incident destination only.
@@ -177,8 +176,8 @@ target lands.
 
 ## Related Skills
 
-- **wrap-up** (this plugin) — calls this skill at Path A step A2.5 so follow-ups
-  are recorded before the handoff artifact is built.
+- **wrap-up** (this plugin) — calls this skill in path A, before it writes the
+  next-session prompt.
 - **`/agentops:triage`** — decides take, ask for more, or close for untriaged items.
 - **`/goal`** (this plugin) — supplies the objective for the session-sized bucket
   carried in the next-session prompt rather than tracked here.

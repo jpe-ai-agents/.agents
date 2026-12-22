@@ -1,0 +1,11 @@
+name: web
+version: 0.1.0
+description: Visual design for web interfaces.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - git: parent
+      path: packages/core
+    - anthropics/skills/skills/frontend-design#c82f95bc9d46711013adb11f692bcd915f559ce0 # main

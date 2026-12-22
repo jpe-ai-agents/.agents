@@ -17,12 +17,13 @@ things that were never broken.
 
 They are different problems and want different responses.
 
-| State | Means | Response |
-| --- | --- | --- |
-| `CLEAN` | Nothing outstanding | MERGE candidate |
-| `UNSTABLE` | A non-required check is red; the merge is still permitted | Judgment: is the red check meaningful to this change? |
-| `BLOCKED` | A branch rule is unsatisfied | Use the [canonical PR-readiness gate](../../gh-cli-patterns/SKILL.md#canonical-pr-readiness-gate); report any required check that never reported by name |
-| `DIRTY` | Conflicts | FIX or ESCALATE |
+- `CLEAN`: Nothing outstanding. Response: MERGE candidate.
+- `UNSTABLE`: A non-required check is red; the merge is still permitted. Response: Judgment: is the
+  red check meaningful to this change?
+- `BLOCKED`: A branch rule is unsatisfied. Response: Use the [canonical PR-readiness
+  gate](../../gh-cli-patterns/SKILL.md#canonical-pr-readiness-gate); report any required check that
+  never reported by name.
+- `DIRTY`: Conflicts. Response: FIX or ESCALATE.
 
 An unresolved review thread or any other unaddressed item in the
 [PR feedback ledger](../../gh-cli-patterns/references/pr-feedback-ledger.md)

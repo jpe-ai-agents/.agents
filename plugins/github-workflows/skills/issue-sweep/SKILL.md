@@ -10,9 +10,8 @@ claims against the code and the running system, acts on what the evidence
 supports, and turns the rest into a plan.
 
 `/pr-sweep` clears merge-ready work; this clears *stated* work.
-`/shape-issues` creates issues; this consumes them. `/agentops:orchestrate`
-is an open-ended dispatch loop; this is a bounded pass ending in a plan and a
-report.
+`/agentops:orchestrate` is an open-ended dispatch loop; this is a bounded pass
+ending in a plan and a report.
 
 ## Invariants
 
@@ -61,14 +60,16 @@ report.
 Exactly one terminal verdict per issue. **LINK is an annotation**, not a
 verdict — it composes with any of these.
 
-| Verdict | When | Bar |
-| --- | --- | --- |
-| **CLOSE**(fixed \| obsolete \| duplicate-of-open \| wontfix) | The claim is no longer true | Invariant 1. `wontfix` is only ever relayed from a human statement or an escalation answer, never originated. |
-| **FIX** | Real, and small enough to resolve now | Fits one small change; anything larger is PLAN. Delegate it; do not fix inline. |
-| **PLAN** | Real and open | Belongs to a cluster. |
-| **COMMENT** | Verified something worth noting, but not closing | Needs-info, or partially-true with a per-claim table. |
-| **HOLD**(reason) | Cannot proceed or cannot verify here | Tracker-silent; report-only. |
-| **ESCALATE** | The judgment is not the sweep's | One specific question. |
+- **CLOSE**(fixed | obsolete | duplicate-of-open | wontfix): The claim is no longer true. Bar:
+  Invariant 1. `wontfix` is only ever relayed from a human statement or an escalation answer, never
+  originated.
+- **FIX**: Real, and small enough to resolve now. Bar: Fits one small change; anything larger is
+  PLAN. Delegate it; do not fix inline.
+- **PLAN**: Real and open. Bar: Belongs to a cluster.
+- **COMMENT**: Verified something worth noting, but not closing. Bar: Needs-info, or partially-true
+  with a per-claim table.
+- **HOLD**(reason): Cannot proceed or cannot verify here. Bar: Tracker-silent; report-only.
+- **ESCALATE**: The judgment is not the sweep's. Bar: One specific question.
 
 **Duplicate-of-closed is not a cheap close.** "The original was closed" is a
 tracker claim, not reality — if the original was closed wrongly, closing the
@@ -122,12 +123,11 @@ Issue Sweep — <scope>
   [references/tracker-adapters.md](references/tracker-adapters.md).
 - Multi-tracker or multi-repo runs reuse `/pr-sweep`'s parallel protocol.
 - **Claude project route:** run one project thread per repository instead of the
-  local fan-out; see [the claude-projects rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/claude-projects.md).
+  local fan-out; see the shared `claude-projects.md` rule.
 
 ## Related Skills
 
 - **pr-sweep** (github-workflows) — the same architecture for open PRs.
-- **shape-issues** (github-workflows) — creates issues; this consumes them.
 - **gh-cli-patterns** (github-workflows) — canonical GitHub command shapes.
 - **`/agentops:orchestrate`** — continuous dispatch; this is bounded.
 - **`/agentops:research`** — when verifying a claim becomes a real investigation.

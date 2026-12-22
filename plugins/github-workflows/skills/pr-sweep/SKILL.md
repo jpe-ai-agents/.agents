@@ -69,7 +69,7 @@ production branch goes to `/promote-release`.
   silently returns nothing.
 
 **Claude project route:** run one project thread per repository instead of the
-local fan-out; see [the claude-projects rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/claude-projects.md).
+local fan-out; see the shared `claude-projects.md` rule.
 
 Command shapes live in **gh-cli-patterns**. List first, act second, and state
 the count before touching anything. Every `MERGE` verdict must pass the
@@ -133,14 +133,21 @@ Workers re-derive repo details; the lead does not.
 
 Every PR receives exactly one verdict. Rank up when unsure.
 
-| Verdict | When | Action |
-| --- | --- | --- |
-| **MERGE** | Passes the canonical readiness gate, with low blast radius or approved escalation. | `/merge-pr`, then Phase 5. |
-| **FIX** | One `/finalize-pr` away from the canonical gate (including stale deleted-workflow checks and title/diff mismatches per [references/dispositions.md](references/dispositions.md)). | Repair, then re-triage in the same round. |
-| **REVIVE** | A local branch or worktree holds unpushed commits that complete the PR and no live session owns it. | Push only from a branch this session owns; then re-triage. |
-| **CLOSE** (superseded / merged-elsewhere / obsolete / empty) | Positive evidence only: empty diff against base, every commit's patch-id already on base, a named merged PR supersedes it, or the change's target no longer exists. | Comment with evidence, close, then delete the remote branch and matching local branch/worktree through `/prune-branches`. |
-| **HANDOFF(session)** | A live session owns the branch. | Message it and require acknowledgement; keep the PR tracked until closed. |
-| **ESCALATE** | Human judgment or a gate is required. | Ask once per round in the batched escalation; keep the PR tracked. |
+- **MERGE**: Passes the canonical readiness gate, with low blast radius or approved escalation.
+  Action: `/merge-pr`, then Phase 5.
+- **FIX**: One `/finalize-pr` away from the canonical gate (including stale deleted-workflow checks
+  and title/diff mismatches per [references/dispositions.md](references/dispositions.md)). Action:
+  Repair, then re-triage in the same round.
+- **REVIVE**: A local branch or worktree holds unpushed commits that complete the PR and no live
+  session owns it. Action: Push only from a branch this session owns; then re-triage.
+- **CLOSE** (superseded / merged-elsewhere / obsolete / empty): Positive evidence only: empty diff
+  against base, every commit's patch-id already on base, a named merged PR supersedes it, or the
+  change's target no longer exists. Action: Comment with evidence, close, then delete the remote
+  branch and matching local branch/worktree through `/prune-branches`.
+- **HANDOFF(session)**: A live session owns the branch. Action: Message it and require
+  acknowledgement; keep the PR tracked until closed.
+- **ESCALATE**: Human judgment or a gate is required. Action: Ask once per round in the batched
+  escalation; keep the PR tracked.
 
 CLOSE never rests on age or "could not reproduce"; use the same positive
 evidence bar as **issue-sweep** (github-workflows). A PR with a human "do not

@@ -8,7 +8,7 @@ state for each round.
 - **GitHub:** canonical readiness gate, `createdAt`, last push and last comment
   time, author, linked tracker item, and any session id in the PR body or
   branch name. A session id has form `<runtime>-<host>-<8hex>`; a branch may
-  use `feature/<issue>-<sid8>-<slug>`.
+  use `<type>/<issue>-<sid8>-<slug>`.
 - **Local:** find clones under the workspace root:
 
   ```sh

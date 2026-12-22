@@ -1,0 +1,19 @@
+name: ai
+version: 0.1.0
+description: Model routing, Hugging Face and Langfuse.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - git: parent
+      path: packages/core
+    - huggingface/skills/skills/hf-cli#a36995947892afcd42e27f168c9d9962f54ff273 # main
+    - tonbistudio/flock-check#508062df559a4eafb8257cef48c3812b8bc5e5ba # main
+    - langfuse/skills/skills/langfuse#e2b82c9d6b83520c1cba5476c98b3f9973f0d42d # main
+    - langfuse/skills/skills/migrate-to-langfuse#e2b82c9d6b83520c1cba5476c98b3f9973f0d42d # main
+  mcp:
+    - name: grep
+      registry: false
+      transport: http
+      url: https://mcp.grep.app

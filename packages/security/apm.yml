@@ -1,0 +1,12 @@
+name: security
+version: 0.1.0
+description: Review GitHub Actions that run AI agents, and the instructions that agents load.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - git: parent
+      path: packages/core
+    - trailofbits/skills/plugins/agentic-actions-auditor/skills/agentic-actions-auditor#c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5 # main
+    - muratcankoylan/Agent-Skills-for-Context-Engineering/skills/instruction-surface-security#9f062cad10b9d2d46c0aa4206b025be6bb5a85b1 # main

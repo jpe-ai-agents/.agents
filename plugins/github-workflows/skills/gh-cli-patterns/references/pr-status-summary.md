@@ -10,9 +10,6 @@ reporting without an attestation requirement. Report `Auto-merge armed`
 separately from `Merged`; only live readback proves either state. Missing
 required gate evidence is blocked, not ready.
 
-Single authoritative format for all PR status output. Reference this section from any
-skill that emits a summary — do NOT define local output formats in individual skills.
-
 ## Output format
 
 ```text
@@ -47,18 +44,20 @@ Blocked — needs human (2):
 
 ## Emoji mapping
 
-| Emoji | Condition |
-|-------|-----------|
-| ✅ | Full canonical readiness and any adopted exact-head gate pass, including the narrow cancelled-advisory exception |
-| 🟡 | `mergeStateStatus == BEHIND`/`UNKNOWN`, required checks pending, review/manual path required, or `mergeable == UNKNOWN` (GitHub computing) |
-| 🔴 | `mergeable == CONFLICTING`, `mergeStateStatus == BLOCKED`/`DIRTY`/`DRAFT`, `reviewDecision == CHANGES_REQUESTED`, unresolved threads, unaddressed feedback, a required check never reported, `isDraft == true`, or CI failed |
+- ✅: Full canonical readiness and any adopted exact-head gate pass, including the narrow
+  cancelled-advisory exception.
+- 🟡: `mergeStateStatus == BEHIND`/`UNKNOWN`, required checks pending, review/manual path required,
+  or `mergeable == UNKNOWN` (GitHub computing).
+- 🔴: `mergeable == CONFLICTING`, `mergeStateStatus == BLOCKED`/`DIRTY`/`DRAFT`,
+  `reviewDecision == CHANGES_REQUESTED`, unresolved threads, unaddressed feedback, a required check
+  never reported, `isDraft == true`, or CI failed.
 
 ## Status tags
 
 Append after the URL, separated by ` | `. Omit when no issues exist ("Ready for review" suffices).
 
 | Tag | Section 1 trigger | Section 2 trigger |
-|-----|-------------------|-------------------|
+| ----- | ------------------- | ------------------- |
 | `Conflicts` | `mergeable == CONFLICTING` | `mergeable == CONFLICTING` |
 | `Computing` | `mergeable == UNKNOWN` | `mergeable == UNKNOWN` |
 | `N unanswered feedback` | Unaddressed item count from the PR feedback ledger | Unaddressed items found when the gate is run |
@@ -109,7 +108,7 @@ see [github-actions-silent-failures](../../github-actions-silent-failures/SKILL.
 ## "Affected repos" definition
 
 | Invocation | Affected repos for Section 2 |
-|-----------|------------------------------|
+| ----------- | ------------------------------ |
 | `/ship` | Current repo |
 | `/finalize-pr` (single or `all`) | Current repo |
 | `/finalize-pr org` | All repos with open PRs from Phase 1 discovery |
@@ -127,7 +126,7 @@ The repo context is shown as a label, not a flag (the skill has no `--repo` argu
 
 ```text
 Ready to merge (1):
-  /merge-pr 42   (JacobPEvans/claude-code-plugins)
+  /merge-pr 42   (<OWNER>/<REPO>)
 ```
 
 For org-wide mode, note the target repo so the user knows which worktree to navigate to.

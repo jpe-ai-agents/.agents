@@ -1,0 +1,12 @@
+name: diagrams
+version: 0.1.0
+description: Animated HTML diagrams and draw.io files.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - git: parent
+      path: packages/core
+    - csthink/dashmotion/skills/dashmotion#9db76b4b0078975aee5dd9d0a4c1f463481a3369 # v2.2.4
+    - Agents365-ai/drawio-skill/skills/drawio-skill#bb6b351ea78e1ec8d97590050b3cd31cf2718df4 # v3.5.1

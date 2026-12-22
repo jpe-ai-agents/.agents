@@ -1,48 +1,32 @@
 ---
 name: shared-workflow-org-refs
-description: "Use when creating or editing GitHub Actions workflows that call reusable workflows (uses: OWNER/repo/.github/workflows/...) — refs must name the literal current home, and shared-CI homes are under JacobPEvans."
+description: "Use when creating or editing GitHub Actions workflows that call reusable workflows (uses: OWNER/repo/.github/workflows/...). Refs must name the literal current home; the shared CI homes are under JacobPEvans."
 ---
 
-# Shared Workflow Org References
+# Shared Workflow References
 
-GitHub Actions reusable-workflow and action `uses:` clauses must name the literal
-current repository and path. References to transferred workflow homes need an
-explicit update; Actions does not follow redirects.
+Two hard limits in GitHub Actions:
 
-Two hard GitHub constraints:
+- `uses:` takes no expressions or variables, so the owner is always written out.
+- `uses:` doesn't follow repository moves or renames. Git, the API and the
+  browser do. After a move every caller fails at parse time: the run has zero
+  jobs and says "workflow was not found".
 
-- `uses:` cannot contain expressions or variables — the owner is always a literal.
-  `uses: ${{ vars.X }}/repo/...@ref` is rejected. No org variable can centralize it.
-- `uses:` does NOT follow repository transfer/rename redirects (by design). API, git, and the browser DO follow them; Actions does not.
-
-Consequence: when a shared-CI repo changes orgs, every consumer's `uses:` fails at parse time
-(the run shows zero jobs and "workflow was not found"). There is no runtime variable that prevents this.
-
-## Canonical workflow homes: JacobPEvans
-
-Shared generic CI, release, lint, and Renovate configuration lives in
-`JacobPEvans/.github`. AI review and agent workflows live in
-`JacobPEvans/.github-ai`. Consumers use the mapped workflow path at `@v1`;
-`uses:` references do not follow repository redirects.
-
-| Shared workflow set | Current home |
+| Shared workflows | Home |
 | --- | --- |
-| Generic CI, Nix, release, lint, and Renovate presets | `JacobPEvans/.github` |
+| CI gate, Nix, release (`_release.yml`), lint, Renovate presets | `JacobPEvans/.github` |
 | AI review and agent workflows | `JacobPEvans/.github-ai` |
-| Release entry point (`_release.yml`) | `JacobPEvans/.github` |
 
 ## Rules
 
-- In `uses:`, always reference the literal current owner above.
-- Pin a dryvist reusable workflow to a full commit SHA, with the release tag as a trailing comment:
-  `uses: dryvist/<repo>/.github/workflows/<file>@<40-hex-sha> # vX.Y.Z`. Never `@main`, `@develop`,
-  or a bare `@vN`.
-- Do NOT replace a reusable-workflow call with a `gh workflow run` / checkout `vars.*` dispatcher
-  just to gain a variable: that loses required-check status, inputs/outputs, and `secrets: inherit`.
+- Call these homes at `@v1`. Third-party actions stay pinned to a commit.
+- Don't swap a reusable-workflow call for `gh workflow run` or a checkout just
+  to use a variable. That loses the required check, inputs and outputs, and
+  `secrets: inherit`.
 
-## If a shared-CI repo must move anyway (sweep)
+## When a shared repo moves
 
-1. `gh search code 'OLD_OWNER/REPO' --owner dryvist` (and `--owner JacobPEvans-personal`), filtered to `.github/workflows/*.yml`.
-2. Per consumer repo: swap only the `uses:` owner segment, preserving path and `@ref`; one PR per repo.
-3. Skip docs and files that are not reusable-workflow callers.
-4. Token tiers: dryvist repos → DRYVIST; JacobPEvans-personal repos → PRIVATE.
+1. Find the callers: `gh search code 'OLD_OWNER/REPO' --owner <OWNER>` for every
+   owner that has callers, limited to `.github/workflows/*.yml`.
+2. In each repo change only the owner in `uses:`, keep the path and ref, and
+   open one PR per repo.

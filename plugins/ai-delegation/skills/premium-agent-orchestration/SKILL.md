@@ -1,6 +1,9 @@
 ---
 name: premium-agent-orchestration
-description: Resets the session to lean orchestrator mode, any time including mid-task. For marathon or multi-workstream coordination and work larger than one context. Runs /agentops:orchestrate for dispatch; keeps goals, gates, and final review in the parent.
+description: >-
+  Resets the session to lean orchestrator mode and runs /agentops:orchestrate
+  for dispatch; goals, gates and final review stay with the parent. Use when
+  work spans several workstreams or outgrows one context, also mid-task.
 ---
 
 # Premium Agent Orchestration

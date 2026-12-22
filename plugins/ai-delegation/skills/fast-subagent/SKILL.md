@@ -1,101 +1,89 @@
 ---
 name: fast-subagent
-description: Use for any routine/checkable step — summarize, extract, classify, reformat, draft boilerplate, first pass over a file — every such step, all session. One command; the router's fast role picks the backend and its fallbacks. Names no model ids.
+description: Use for any routine step whose result you can check, all session long. Summarize or extract from a file, log or diff, classify a batch, draft boilerplate, or take a first pass over code. One command; the router picks the backend.
 license: MIT
 metadata:
   version: 1.0.0
   author: ai-delegation maintainers
-  hermes: '{"category":"research","related_skills":["local-subagents","premium-agent-orchestration"],"tags":["delegation","routing","cost","local"]}'
+  hermes: '{"category":"research","related_skills":["openrouter-models","premium-agent-orchestration"],"tags":["delegation","routing","cost","local"]}'
 ---
 
 # fast-subagent
 
-Doctrine: `local-subagents` (same plugin) says *why* and *what* to delegate and
-how a busy single-slot tier behaves. This skill is the one-command *how*, tuned
-for reuse: call it early, call it often, call it again.
+Send a routine step to the router's fast role, then check the answer. Decide
+again at every new step: the fifth log, the third file, the next test output.
+Repeated calls keep the backend's prompt cache warm, so later calls cost less.
 
-## 1. When — every routine step, all session long
+## When
 
-The Delegate column of `local-subagents` §1 is the list. The habit this skill
-adds: **do not decide once**. Each time a new routine step appears — the fifth
-log to reduce, the third file to summarize, the test output to read — send it
-the same way. Repeated calls from one harness keep the backend's prompt cache
-warm and the lock held, so the tenth call is cheaper than the first.
+Delegate a step when concrete evidence can prove its result.
 
-Keep for yourself: intent, architecture, tradeoffs, risk, anything you would
-not accept from a smaller model without checking. Never send secrets, secret
-store context, private topology, or personal data.
+| Delegate | Keep |
+| --- | --- |
+| Summarize a file, log or diff | What the user actually wants |
+| Classify or triage a batch | Architecture and design |
+| Extract fields into a schema | Tradeoffs, risk, security |
+| Find where unfamiliar code does X | Contradictory evidence |
+| Draft boilerplate from a pattern | Review of anything risky |
+| Reduce command or test output | The final answer |
 
-The router is not a Claude subagent and never writes code.
+- **Judge the step, not the task.** One hard step doesn't make the other eight
+  premium work.
+- **The router never writes code.** Tag code edits
+  `[task: code] [repo: owner/repository]` instead.
+- **Never send** secrets, secret-store context, private topology or personal data.
 
-## 2. How — one command
+## How
 
 ```sh
-printf '%s\n' "$INSTRUCTION" "$INPUT" | fast-subagent.sh
+printf '%s\n' "$INSTRUCTION" "$INPUT" | scripts/fast-subagent.sh
 ```
 
-`fast-subagent.sh` lives in this skill's `scripts/` directory (resolve it
-relative to this file; it needs only `bash`, `curl`, `jq`). It reads the
-endpoint from the environment — `LLM_ROUTER_URL` + `LLM_ROUTER_TOKEN_FILE`, or
-the local proxy's `OPENAI_API_BASE_URL` / `LITELLM_LOCAL_BASE_URL` +
-`LITELLM_LOCAL_KEY` — sends one bounded request to the router's fast role,
-prints the answer on stdout and `model=<what answered> fallbacks=<n>` on stderr.
+The script is in this skill's folder and needs `bash`, `curl` and `jq`. It reads
+the endpoint from the environment. The answer goes to stdout, and
+`model=<what answered> fallbacks=<n>` goes to stderr. `--help` lists the options.
 
-Options: `--model CAPABILITY` (override the fast role's capability name), `--system TEXT`,
-`--prefix-file FILE` (shared leading text or saved JSON `messages` array),
-`--save-chain FILE` (persist `messages` + reply for chained KV cache reuse),
-`--session-id ID` (pin LiteLLM `session_affinity` to the warm slot),
-`--max-tokens N`, `--timeout SEC`, `--raw` (full JSON), `--release` (see §4).
-
-When chaining specialist steps over the same evidence on a local backend, keep
-the leading prefix byte-identical across calls with `--prefix-file` +
-`--save-chain` + `--session-id` so every follow-up appends only its task suffix
-and hits the warm KV cache slot.
-
-Write the prompt for a small model — short imperatives, an explicit output
-shape, a row cap, a hard STOP:
+Write for a small model: short imperatives, an exact output shape, a row cap and
+a stop. Send only what the step needs.
 
 ```text
 Extract every failing test from the input. Do not explain or fix.
-Output ONLY: test name | file | first error line. At most 40 rows. STOP.
+Output ONLY: test name | file | first error line
+1. Copy text verbatim. Write UNKNOWN rather than guess.
+2. At most 40 rows. STOP.
 ```
 
-Send only what the step needs. A call that carries your whole conversation costs
-more than doing the step yourself.
+- **Several steps over the same text:** keep the leading text identical with
+  `--prefix-file`, `--save-chain` and `--session-id`, so each call reuses the
+  cached prefix.
+- **Two or three calls at once, never more.** Many backends serve one at a time.
+- **`--release` on the last call of a burst** frees the backend early.
 
-## 3. What the router decides, not you
+## Check, then re-send only the failures
 
-`fast` is a role whose target and fallback order live in the router's own
-database and are edited in its admin UI — the operator can reorder or retarget
-the chain at any time without a converge, a rebuild, or a change to this skill.
-So: never name a physical model, never assume which backend answered, and read
-`model=` on stderr when it matters. `fallbacks=1` or more means the first rung
-was busy and the router moved on; that is the chain working, not an error.
-Shared doctrine: `prompt://dryvist/auto-ai-agent/model-delegation`.
+Run the check for each item: a grep hit, a test, a schema. Re-send only the items
+that fail. Split an item that fails again, or record it as a tracked task. No
+check available? Say that the result is unverified.
 
-## 4. When it says no
+## When it says no
 
 | Exit | Meaning | Do |
 | --- | --- | --- |
-| 2 | No endpoint in the environment | Say so and record the step as a tracked task. Do not look for a provider key. |
-| 3 | `401`/`403` | Report it. Never retry with a different credential. |
-| 4 | Still busy after one `Retry-After` wait | Report it; re-send the step later, split it, or record it as a tracked task. Do not loop. |
-| 5 | Transport or request failure | Report the message; a `400` naming an unknown model means the role is not seeded on this router yet. |
-| 7 | `200` but no text (budget spent on reasoning, `finish_reason=length`) | Retry once with a higher `--max-tokens`; never treat empty output as an answer. |
+| 2 | No endpoint in this session | Say so and record the step as a task |
+| 3 | Access refused | Report it; never try another credential |
+| 4 | Still busy after one wait | Send it later or split it; don't loop |
+| 5 | Request failed | Report the message. `400` with an unknown model: the role isn't on this router. Context too long: send a smaller slice |
+| 7 | Empty answer | Retry once with a higher `--max-tokens` |
 
-`--release` on your **last** call of a burst frees the single-slot backend for
-the next caller instead of waiting for the lock's own timeout. It is a
-courtesy: the timeout is what guarantees release, so never depend on it.
+Never do the work yourself without saying so, and never look for a provider key.
 
-## 5. Report what you used
+## Report
 
-Name the role and, when the reader needs it, the `model=` line, for each
-delegated result. Say when a step did not place and what you did instead.
+Say which results came from the router and quote the `model=` line when it
+matters. The router's own database decides what `fast` means and in which order
+backends are tried, so never assume or name a model.
 
 ## Related skills
 
-- **local-subagents** (ai-delegation) — the full delegation doctrine, the live
-  model menu, the fast-subagent tier contract.
-- **premium-agent-orchestration** (ai-delegation) — which decisions a premium
-  session keeps.
-- **`/agentops:orchestrate`** — dispatch and result checks for delegated work; the maintainer-specific executor ladder is in `jpe-ai-delegation`.
+- openrouter-models: prices, budget and prompt logging of hosted models
+- premium-agent-orchestration (ai-delegation): what a lead session keeps

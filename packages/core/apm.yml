@@ -1,0 +1,9 @@
+name: core
+version: 0.1.0
+description: Pull request stacks and pre-commit setup, for every repository.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - github/gh-stack/skills/gh-stack#2a49e6751238633db504655d8a8eba3e433e827d # v0.3.0

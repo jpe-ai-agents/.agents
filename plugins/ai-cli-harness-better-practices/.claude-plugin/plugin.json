@@ -1,26 +1,17 @@
 {
   "name": "ai-cli-harness-better-practices",
-  "version": "4.35.1",
-  "description": "Harness-agnostic session continuity: goal statements, status snapshots, cold resume, replanning, and wrap-up. No git or GitHub required.",
+  "version": "0.1.0",
+  "description": "Session skills for any agent CLI: goal statements, follow-up tracking, work management and wrap-up.",
   "author": {
     "name": "JacobPEvans"
   },
+  "repository": "https://github.com/jpe-ai-agents/agent-skills",
   "license": "Apache-2.0",
-  "repository": "https://github.com/JacobPEvans/claude-code-plugins",
   "keywords": [
     "goal",
-    "handoff",
-    "resume",
+    "follow-up",
+    "wrap-up",
     "session",
-    "continuity",
-    "harness"
-  ],
-  "skills": [
-    "./skills/goal",
-    "./skills/session-status",
-    "./skills/replan",
-    "./skills/wrap-up",
-    "./skills/track-followups",
-    "./skills/work-management"
+    "task-management"
   ]
 }

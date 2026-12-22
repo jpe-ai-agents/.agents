@@ -6,17 +6,14 @@ description: Diagnose GitHub Actions workflows that fail silently — a reusable
 # GitHub Actions silent-failure diagnostics
 
 Three unrelated GitHub Actions failure classes that share one property: none
-of them produce a red check where you'd expect to look. A required gate can
-go dark for months with nobody noticing, because there's nothing red to see.
+of them produce a red check where you'd expect to look.
 
 ## Runs that fail with zero jobs (`startup_failure`)
 
 A caller workflow can fail at **run creation**, before any job exists. The
 run shows `startup_failure`, an empty jobs list, and no logs — nothing
-failed, because nothing ran. In the worst recorded case a repository's CI
-gate startup-failed on every run for five months (~420 runs): no lint,
-schema, or content check executed in that window, and merges proceeded on a
-separate gate alone.
+failed, because nothing ran. Merges can go on behind another gate while no
+lint, schema or content check executes.
 
 **The API will not tell you why.** `gh run view` and the REST/GraphQL APIs
 report only `startup_failure` and a generic "workflow file issue" — the real
@@ -52,12 +49,11 @@ Four distinct causes produce this exact symptom:
 **Detection:** `startup_failure` + empty jobs list + a generic workflow-file
 message is the signature. Audit every `permissions:` block in the run's
 `referenced_workflows` (an API field on the run) against the caller's grant,
-and list recent runs looking for an unbroken stretch of `startup_failure` —
-that's the five-months-dark shape.
+and list recent runs looking for an unbroken stretch of `startup_failure`.
 
-**After the repair, expect a backlog.** Months of unchecked content
-accumulates real lint failures that all surface the moment CI works again.
-Budget for that flood as the fix working, not as a new regression.
+**After the repair, expect a backlog.** Content that went unchecked surfaces
+real lint failures the moment CI works again. That is the fix working, not a
+new regression.
 
 ## gh-aw cross-repo imports break when the source repo is named `.github`
 

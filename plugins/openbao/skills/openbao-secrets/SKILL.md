@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   version: 2.0.0
   author: dryvist homelab
-  hermes: '{"category":"security","related_skills":["native-first"],"tags":["openbao","secrets","credentials","approle"]}'
+  hermes: '{"category":"security","related_skills":[],"tags":["openbao","secrets","credentials","approle"]}'
 ---
 
 # OpenBao Secrets Access

@@ -1,0 +1,18 @@
+name: authoring
+version: 0.1.0
+description: Write, check and trim agent skills and instruction files.
+author: JacobPEvans
+license: Apache-2.0
+includes: auto
+dependencies:
+  apm:
+    - git: parent
+      path: packages/core
+    - anthropics/claude-plugins-official/plugins/claude-md-management/skills/claude-md-improver#c9308d8f85c0dd11919e9c9620743e5246980241 # main
+    - anthropics/claude-plugins-official/plugins/claude-code-setup/skills/claude-automation-recommender#c9308d8f85c0dd11919e9c9620743e5246980241 # main
+    - anthropics/claude-plugins-official/plugins/session-report/skills/session-report#c9308d8f85c0dd11919e9c9620743e5246980241 # main
+    - anthropics/claude-plugins-official/plugins/skill-creator/skills/skill-creator#c9308d8f85c0dd11919e9c9620743e5246980241 # main
+    - boshu2/agentops/skills/skill-eval#a5cda4888198c824827855285b3c771a233c7293 # v3.12.0
+    - mattpocock/skills/skills/productivity/writing-for-agents#d1478fcb140db0b93c0c8df17bcfd311844749d0 # v1.3.2
+    - muratcankoylan/Agent-Skills-for-Context-Engineering/skills/context-optimization#9f062cad10b9d2d46c0aa4206b025be6bb5a85b1 # main
+    - jl-cmd-projects/claude-dev-env/packages/claude-dev-env/.agents/skills/context-audit#88be0daee240644417f0b21519a07b752caec193 # main

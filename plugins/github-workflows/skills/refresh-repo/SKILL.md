@@ -1,76 +1,44 @@
 ---
 name: refresh-repo
-description: Check PR readiness and fast-forward the local default branch.
+description: >-
+  Fast-forwards the local default branch and reports whether open pull
+  requests are ready. Use when a session starts in a repository or a pull
+  request has just merged.
 ---
-
-<!-- cspell:words headRefOid -->
 
 # Git Refresh
 
-Check open PR merge-readiness and fast-forward the local default branch.
-For branch creation and PR-branch sync, follow the [Git Town rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/git-flow.md).
+> **State warning**: branches and PRs change between invocations. Run every
+> command again before reporting.
 
-> **State warning**: Branch state, remote tracking, and PR status change between
-> invocations. Re-run all git and gh commands before reporting.
-
-## Steps
-
-### 1. Identify open PRs
-
-Always check for open PRs, regardless of the current branch.
+## 1. Check the open PRs
 
 ```bash
-gh pr view --json state,number,title 2>/dev/null
 gh pr list --state open --limit 50 --json number,title,headRefName
 ```
 
-### 2. Check merge readiness
+Run the [readiness gate](../gh-cli-patterns/SKILL.md#canonical-pr-readiness-gate)
+for each one, whatever branch you are on. This skill only reports; it repairs
+nothing.
 
-For each open PR, run the [canonical PR-readiness gate](../gh-cli-patterns/SKILL.md#canonical-pr-readiness-gate).
-It requires zero unaddressed items in the [PR feedback ledger](../gh-cli-patterns/references/pr-feedback-ledger.md)
-and every required status context reported. Name an absent context as
-`required check never reported: <context>` and see
-[github-actions-silent-failures](../github-actions-silent-failures/SKILL.md).
-Replace `<OWNER>`, `<REPO>`, and `<PR_NUMBER>` per the placeholder legend in
-that skill.
+## 2. Fast-forward the local default branch
 
-A PR is ready only when all of these conditions pass:
-
-| Field | Required |
-|---|---|
-| `state` | `OPEN` |
-| `mergeable` | `MERGEABLE` |
-| `mergeStateStatus` | `CLEAN` or `HAS_HOOKS` |
-| `isDraft` | `false` |
-| `reviewDecision` | `APPROVED` or `null` |
-| `statusCheckRollup.state` | `SUCCESS` |
-| PR feedback ledger | Zero unaddressed items |
-| Required status-check contexts | Every context reported |
-| `reviewThreads.isResolved` | `true` for every thread |
-| `reviewThreads.pageInfo.hasNextPage` | `false` |
-
-### 3. Fast-forward the local default branch
-
-1. Fetch origin without updating tags: `git fetch origin --no-tags`.
-2. Resolve the default branch from `origin/HEAD`; use
-   [gh-cli-patterns](../gh-cli-patterns/SKILL.md) if it is not set.
-3. Find the worktree checked out to the local default branch with
-   `git worktree list --porcelain`.
-4. If that worktree is clean, fast-forward it with
-   `git -C <path> merge --ff-only origin/<default>`. If it is dirty, report
-   that and skip it.
-5. If the local default branch is not checked out in any worktree, run
-   `git fetch origin <default>:<default>`. This creates the local branch if
-   needed and refuses non-fast-forward updates.
-6. If an update refuses, report
+1. `git fetch origin --no-tags`
+2. Read the default branch from `origin/HEAD`. If that isn't set, use the
+   detection in [gh-cli-patterns](../gh-cli-patterns/SKILL.md#canonical-default-branch-detection).
+3. Find the worktree that has it checked out with `git worktree list --porcelain`.
+   - Clean: `git -C <path> merge --ff-only origin/<default>`.
+   - Dirty: report it and skip.
+   - Checked out nowhere: `git fetch origin <default>:<default>`, which refuses
+     anything but a fast-forward.
+4. If an update is refused, report
    `git rev-list --left-right --count <default>...origin/<default>` and skip.
-   Do not force, reset, or rebase the local default branch.
+   Never force, reset or rebase the default branch.
 
 ## Report
 
-Report each PR's readiness status and the local default branch as
-fast-forwarded, already current, or skipped with its reason.
+Each PR's readiness, and the default branch as fast-forwarded, already current,
+or skipped with the reason.
 
-## Related Skills
-
-- **gh-cli-patterns** (github-workflows) — PR-readiness gate and default-branch detection
+For branch creation and PR-branch sync, follow the
+[Git Town rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/git-flow.md).

@@ -1,13 +1,10 @@
 ---
 name: gh-cli-patterns
 description: >-
-  Canonical reference for all gh CLI command shapes used by skills in this
-  plugin. Defines the placeholder convention, default-branch (trunk vs
-  git-flow) detection, allowed --json fields, GraphQL fallback rules,
-  -f/-F/--raw-field flag semantics, the PR-readiness gate, required status
-  contexts, the feedback ledger, code-scanning alert query, review-thread
-  fetch/count/resolve mutations, and heredoc bodies. Prevents Unknown JSON field
-  errors and divergent query shapes.
+  Canonical gh commands for the skills in this plugin: allowed JSON fields,
+  GraphQL fallbacks, flag rules, the PR-readiness gate, code-scanning alerts,
+  review threads and comment bodies. Use when writing or running a gh command,
+  or when gh reports an unknown JSON field.
 ---
 
 # gh CLI Canonical Patterns — github-workflows
@@ -17,7 +14,7 @@ description: >-
 Two visually distinct notations — never mix them up:
 
 | Notation | Meaning | Example |
-|---|---|---|
+| --- | --- | --- |
 | `$varName` | GraphQL variable name — **keep as literal text** in the query body | `$prNumber` |
 | `<UPPER_NAME>` | Shell template — **replace before running** | `<PR_NUMBER>` |
 
@@ -35,28 +32,18 @@ Standard replacements:
 
 ## Canonical Default-Branch Detection
 
-Repos in this org run one of two branch models. Detect which one before
-using any literal `main` in a PR base, sync target, or merge command:
+Read the branch model fresh for every repo, never from the local branch name:
 
 ```bash
 gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name'
 # or, without gh: git remote show origin | grep 'HEAD branch'
 ```
 
-| `<DEFAULT_BRANCH>` | Model | What it means for skills in this plugin |
-|---|---|---|
-| `main` | Trunk | `main` is both the default branch and production. `/merge-pr` merges into it with its normal default (merge commit) or `--squash`/`-s`. |
-| `develop` | git-flow (see [git-flow rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/git-flow.md)) | `develop` is the default integration branch — feature PRs target it, `/merge-pr`'s default (merge commit) or `--squash` both apply. `main` is production only: **merge commits only**, no direct pushes. Release-please opens the release PR on `develop` and tags its commit after the `promote/<version>` promotion to `main`. |
-
-**Never infer the model from the current local branch name** — always read
-`defaultBranchRef` (or `origin/HEAD`) fresh, since it can differ per repo and
-per invocation.
-
-A PR's own base branch (`gh pr view --json baseRefName --jq '.baseRefName'`)
-can still be `main` on a git-flow repo — that is a promotion PR
-(`promote/<version>` → `main`, opened automatically by the shared promotion
-workflow), not a feature PR, and it is merge-commit-only regardless of what
-this section's detection returns. See `/promote-release`.
+`main` means trunk, `develop` means git-flow. The
+[git-flow rule](https://github.com/jpe-ai-agents/ai-llm-prompts/blob/v1/auto-ai-agent/instructions/agentsmd/rules/on-demand/git-flow.md)
+says what each branch accepts and by which merge method. On a git-flow repo, a
+PR whose base is `main` is a promotion or a hotfix, never a feature PR, and
+`main` takes merge commits only.
 
 ## `gh pr view --json` — REST-Only
 
@@ -71,7 +58,7 @@ Other GraphQL-only fields: inline thread structure, resolution status, full
 ## REST vs GraphQL
 
 | Operation | Use |
-|---|---|
+| --- | --- |
 | Fetch unresolved threads | GraphQL — see Canonical Review-Thread Queries |
 | Verify thread resolution count | GraphQL — see Canonical Review-Thread Queries |
 | Resolve a thread | GraphQL — `resolveReviewThread` mutation |
@@ -82,7 +69,7 @@ Other GraphQL-only fields: inline thread structure, resolution status, full
 ## Flag Semantics
 
 | Flag | Use |
-|---|---|
+| --- | --- |
 | `-f key=value` | String — for the `-f query='...'` GraphQL body and string variables |
 | `-F key=value` | Auto-typed — for `Int!` and `Boolean!` GraphQL variables |
 | `--raw-field 'key=value'` | Literal string, no `$var` expansion — for queries using inline `<PLACEHOLDER>` substitution |
@@ -127,19 +114,25 @@ keep them literal. After the closing `'`, `-f owner=<OWNER>` etc. bind values �
 
 Required values — abort if any fail:
 
-| Field | Required | Abort message |
-|---|---|---|
-| `state` | `OPEN` | "PR is not open" |
-| `mergeable` | `MERGEABLE` | "PR has git conflicts" |
-| `mergeStateStatus` | `CLEAN` or `HAS_HOOKS`; see cancelled-advisory exception below | "PR blocked: {value}" |
-| `isDraft` | `false` | "PR is a draft" |
-| `reviewDecision` | `APPROVED` or `null` | "Review decision: {value}" |
-| Required check conclusions | All satisfy live branch rules; compare individual results, not aggregate rollup | "Required CI is not passing" |
-| Required status-check contexts | Every required `context` exactly matches a CheckRun `name` or StatusContext `context` in `statusCheckRollup.contexts` | For each absent context, report `required check never reported: <context>` and follow [github-actions-silent-failures](../github-actions-silent-failures/SKILL.md) |
-| `statusCheckRollup.contexts.pageInfo.hasNextPage` | `false` | "Status-check rollup is paginated — list every context with `gh pr checks <PR_NUMBER> --json name --jq '.[].name'` before comparing" |
-| PR feedback ledger | Zero unaddressed items | "Unaddressed PR feedback — run `/resolve-pr-threads`" |
-| All `reviewThreads.isResolved` | `true` | "Unresolved threads" |
-| `reviewThreads.pageInfo.hasNextPage` | `false` | ">100 threads — paginate" |
+- `state`: `OPEN`. Abort message: "PR is not open".
+- `mergeable`: `MERGEABLE`. Abort message: "PR has git conflicts".
+- `mergeStateStatus`: `CLEAN` or `HAS_HOOKS`; see cancelled-advisory exception below. Abort message:
+  "PR blocked: {value}".
+- `isDraft`: `false`. Abort message: "PR is a draft".
+- `reviewDecision`: `APPROVED` or `null`. Abort message: "Review decision: {value}".
+- Required check conclusions: All satisfy live branch rules; compare individual results, not
+  aggregate rollup. Abort message: "Required CI is not passing".
+- Required status-check contexts: Every required `context` exactly matches a CheckRun `name` or
+  StatusContext `context` in `statusCheckRollup.contexts`. Abort message: For each absent context,
+  report `required check never reported: <context>` and follow
+  [github-actions-silent-failures](../github-actions-silent-failures/SKILL.md).
+- `statusCheckRollup.contexts.pageInfo.hasNextPage`: `false`. Abort message: "Status-check rollup is
+  paginated — list every context with `gh pr checks <PR_NUMBER> --json name --jq '.[].name'` before
+  comparing".
+- PR feedback ledger: Zero unaddressed items. Abort message: "Unaddressed PR feedback — run
+  `/resolve-pr-threads`".
+- All `reviewThreads.isResolved`: `true`. Abort message: "Unresolved threads".
+- `reviewThreads.pageInfo.hasNextPage`: `false`. Abort message: ">100 threads — paginate".
 
 Read the required contexts from the base branch rules and compare them with
 the rollup context names (`.name // .context`) before declaring the gate ready:
@@ -173,9 +166,9 @@ never as a bare `BLOCKED` result.
 Replace `<OWNER>`, `<REPO>` before running.
 
 ```bash
-cscount() {  # $1 = <OWNER>/<REPO>
+cscount() {  # argument: <OWNER>/<REPO>
   local out
-  if out=$(gh api "repos/$1/code-scanning/alerts?state=open&per_page=100" \
+  if out=$(gh api "repos/${1}/code-scanning/alerts?state=open&per_page=100" \
              --jq 'length' 2>&1); then
     printf '%s\n' "$out"; return 0
   fi
@@ -186,8 +179,14 @@ cscount() {  # $1 = <OWNER>/<REPO>
 }
 ```
 
-`per_page=100` covers realistic alert counts. Must return `0`; otherwise invoke
-`/resolve-codeql fix`.
+`per_page=100` covers realistic alert counts. Must return `0`. Otherwise
+fix each open alert from its own help text, and never dismiss one to pass:
+
+```bash
+gh api "repos/<OWNER>/<REPO>/code-scanning/alerts?state=open&per_page=100" \
+  --jq '.[] | [.number, .rule.id, .most_recent_instance.location.path, .most_recent_instance.location.start_line] | @tsv'
+gh api repos/<OWNER>/<REPO>/code-scanning/alerts/<ALERT_NUMBER> --jq '.rule.help'
+```
 
 **Never collapse every error to `0`.** Two very different conditions both return
 **HTTP 403**, so branch on the message, not the status code:
@@ -265,7 +264,7 @@ means threads remain.
 ## Review-Thread Mutations
 
 | Operation | Correct | WRONG — do not use |
-|---|---|---|
+| --- | --- | --- |
 | Reply | `addPullRequestReviewThreadReply` | `addPullRequestReviewComment` (creates new comment, not a reply) |
 | Resolve | `resolveReviewThread` | `resolvePullRequestReviewThread` (does not exist) |
 
@@ -306,13 +305,19 @@ any sweep or status report.
 
 ## Canonical PR Status Summary
 
-Single authoritative format for all PR status output. Reference this section from any
-skill that emits a summary — do NOT define local output formats in individual skills.
-Title by invocation: `/ship` -> `Ship Summary`; `/finalize-pr` (single/current) ->
-`PR Status`; `/finalize-pr all`/`org` -> `Finalization Summary`. Full output
-format, emoji mapping, status tags, data queries, "affected repos" definition,
-and merge-command shape:
-[references/pr-status-summary.md](references/pr-status-summary.md).
+The one format for PR status output, titles and queries included:
+[references/pr-status-summary.md](references/pr-status-summary.md). Skills point
+here and never define their own.
+
+## Requesting AI Reviews
+
+```bash
+gh pr comment <PR_NUMBER> --body "@claude review this PR"
+gh pr comment <PR_NUMBER> --body "/gemini review"
+gh api -X POST repos/<OWNER>/<REPO>/pulls/<PR_NUMBER>/requested_reviewers -f 'reviewers[]=copilot-pull-request-reviewer[bot]'
+```
+
+Ask each reviewer once per PR; the ones a repo has not installed stay silent.
 
 ## Heredoc Body Pattern
 
@@ -323,7 +328,9 @@ EOF
 )"
 ```
 
-Same pattern for `gh pr create`, `gh pr comment`, `gh issue comment`. Never use `--body-file`.
+The quoted `'EOF'` stops shell expansion. The same pattern works for
+`gh pr create`, `gh pr comment` and `gh issue comment`; use
+`--body-file <file>` when the body is already in a file.
 
 ## Related Skills
 

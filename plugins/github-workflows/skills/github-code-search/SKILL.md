@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   version: 1.0.0
   author: dryvist homelab
-  hermes: '{"category":"research","related_skills":["native-first"],"tags":["search","github","prior-art","code-reuse"]}'
+  hermes: '{"category":"research","tags":["search","github","prior-art","code-reuse"]}'
 ---
 
 # GitHub Code Search (grep.app)
@@ -16,8 +16,8 @@ that has to be answered before any custom code gets written.
 
 ## When to reach for it
 
-- **Before writing anything custom.** `native-first` says find the existing solution
-  first; this is how you look. A pattern with thousands of hits is idiomatic; a
+- **Before writing anything custom.** The tool-choice ladder in `AGENTS.md` asks for
+  prior art first; this is how you look. A pattern with thousands of hits is idiomatic; a
   pattern with three is probably a mistake.
 - **Real usage of an API, flag, or config key** the docs mention but do not show.
 - **Prior art for a design decision** — how five projects structured the same thing.
@@ -41,9 +41,8 @@ good:  ANSIBLE_HOST_KEY_CHECKING       bad:  how to disable ansible host key che
 
 ## Primary path — the `grep` MCP server
 
-The tool **`mcp__grep__searchGitHub`** is available on-demand only — the server is held
-out of every session's always-on profile to save tokens (measured usage: 117 calls
-across 1,651 transcripts). To use it, attach the server with:
+The tool **`mcp__grep__searchGitHub`** is not loaded by default, to save tokens. Attach
+the server when you need it:
 
 ```bash
 claude --mcp-config ~/.claude/mcp-available/grep.json
@@ -99,7 +98,5 @@ Never put hostnames, credentials, or customer names in any query.
 
 ## Related Skills
 
-- **native-first** (content-guards) — the discovery ladder this feeds; search before
-  you write.
 - **gh-cli-patterns** (this plugin) — for searching a *known* repo or org through
   the GitHub API rather than the public corpus.

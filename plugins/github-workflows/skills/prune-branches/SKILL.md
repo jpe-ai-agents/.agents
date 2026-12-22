@@ -1,6 +1,10 @@
 ---
 name: prune-branches
-description: Delete branches and worktrees with nothing useful — zero commits ahead of default, or a matched merged PR — local and remote, single-repo or workspace-wide. Run after refresh-repo syncs the default branch.
+description: >-
+  Deletes local and remote branches and worktrees that hold nothing useful: no
+  commits ahead of the default branch, or a merged pull request. Use when
+  branches or worktrees pile up, after refresh-repo has synced the default
+  branch.
 ---
 
 # Prune Branches
@@ -109,10 +113,6 @@ resolve that repo's own default branch first (`main` on trunk repos,
 4. Per-repo summary: branches deleted as content-equivalent, branches
    surfaced for review, branches PR-ified, branches unchanged.
 
-**Origin**: the 2026-05-22 sweep opened 8 dead PRs against `ansible-splunk`
-(6 already-on-main duplicates, 2 workaround anti-patterns). Both filters
-above would have caught all 8 before any CI ran.
-
 ### `--prune-stale <days>` (default 60)
 
 Delete local branches with no open PR and no push activity within `<days>`.
@@ -128,5 +128,4 @@ conservative.
 ## Related Skills
 
 - **refresh-repo** (github-workflows) — sync the default branch first
-- **git-workflow-standards** (git-workflows) — worktree and branch conventions
 - **gh-cli-patterns** (github-workflows) — canonical gh CLI command shapes, default-branch detection
