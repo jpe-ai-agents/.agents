@@ -9,14 +9,14 @@ For one repository, with
 [Agent Package Manager](https://microsoft.github.io/apm/):
 
 ```bash
-apm install jpe-ai-agents/agent-skills/packages/core#v0
+apm install jpe-ai-agents/agent-skills/packages/core#main
 ```
 
 For every Claude Code session:
 
 ```bash
 claude plugin marketplace add jpe-ai-agents/agent-skills
-claude plugin install github-workflows@jpe-agent-skills
+claude plugin install homelab-ops@jpe-agent-skills
 ```
 
 ## Usage
@@ -37,18 +37,16 @@ installed files. Every package below brings `core` with it.
 
 | Claude Code plugin | What it covers |
 | --- | --- |
-| `github-workflows` | Pull requests from commit to merge, promotion and cleanup |
-| `ai-cli-harness-better-practices` | Goals, follow-ups and session wrap-up |
-| `ai-delegation` | Handing work to other models |
 | `openbao` | Finding credentials in OpenBao by path |
 | `homelab-ops` | Reading system state from monitoring first |
 | `estate-lsp` | Language servers for Nix, Terraform and YAML |
 
 ## Configuration
 
-- **Version:** `#v0` follows the newest 0.x release. The lockfile that
+- **Version:** `#main` follows the default branch. The lockfile that
   `apm install` writes records the exact commit.
-- **Tools:** set `targets: [claude, codex]` in your own `apm.yml`.
+- **Tools:** the repository that installs a package sets
+  `targets: [claude, codex]` in its own `apm.yml`. The packages here set none.
 - **MCP servers:** a package you name directly brings its MCP servers after you
   approve them once.
 
