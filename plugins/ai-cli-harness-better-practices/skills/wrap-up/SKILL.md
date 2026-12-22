@@ -80,7 +80,8 @@ so in the summary.
 - **A4. Next-session prompt.** If A3 has follow-ups, recorded or only
   listed, run `/goal` for them.
   Print the goal and its character count with the working directory, the plan
-  path, the remaining work and full URLs. Refer to items from A3 by identifier.
+  path, the remaining work and full URLs. Refer to items from A3 by
+  identifier, and to a listed one by its title and "not filed".
   A tracker task is work to do and an incident ticket is an incident; never
   relabel one as the other. Without follow-ups, say so and invent nothing.
 

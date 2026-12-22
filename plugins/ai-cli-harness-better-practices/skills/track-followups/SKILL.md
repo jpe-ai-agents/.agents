@@ -67,7 +67,8 @@ zammad_api /tickets/<id> -X PUT -d '<fields>'                              # upd
 
 A non-zero exit means the call failed: report it, and never count that search as
 empty or that ticket as created. After a timeout (exit 28) on a create, search for
-the ticket before you try again, because the server may have stored it.
+the ticket before you try again, because the server may have stored it. No
+match: create it once more, and list it if that fails too.
 
 See [tracker API traps](references/tracker-api-traps.md) before making Zammad API calls.
 
