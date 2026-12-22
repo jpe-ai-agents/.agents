@@ -77,7 +77,8 @@ so in the summary.
 - **A3. Record follow-ups.** Pass the follow-ups from the step 0 report to
   `track-followups`, which creates each one and returns its identifier. A
   follow-up that is only listed gets lost.
-- **A4. Next-session prompt.** If A3 recorded follow-ups, run `/goal` for them.
+- **A4. Next-session prompt.** If A3 has follow-ups, recorded or only
+  listed, run `/goal` for them.
   Print the goal and its character count with the working directory, the plan
   path, the remaining work and full URLs. Refer to items from A3 by identifier.
   A tracker task is work to do and an incident ticket is an incident; never
