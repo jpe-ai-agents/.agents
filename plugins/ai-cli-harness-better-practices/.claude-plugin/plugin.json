@@ -1,0 +1,17 @@
+{
+  "name": "ai-cli-harness-better-practices",
+  "version": "0.1.0",
+  "description": "Session skills for any agent CLI: goal statements, follow-up tracking, work management and wrap-up.",
+  "author": {
+    "name": "JacobPEvans"
+  },
+  "repository": "https://github.com/jpe-ai-agents/agent-skills",
+  "license": "Apache-2.0",
+  "keywords": [
+    "goal",
+    "follow-up",
+    "wrap-up",
+    "session",
+    "task-management"
+  ]
+}
