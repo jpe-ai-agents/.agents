@@ -1,6 +1,6 @@
 {
   "name": "estate-lsp",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Language servers for Nix, OpenTofu/Terraform and YAML: diagnostics after each edit and code navigation. Expects nixd, terraform-ls and yaml-language-server on PATH.",
   "author": {
     "name": "JacobPEvans"
