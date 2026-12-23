@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/jpe-ai-agents/agent-skills/compare/v0.1.1...v0.1.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **pr-sweep:** give human:review to a second reader ([#15](https://github.com/jpe-ai-agents/agent-skills/issues/15)) ([78ff0e1](https://github.com/jpe-ai-agents/agent-skills/commit/78ff0e1a99a244be8b4d78c29d5f8b2a3297bd63))
+
 ## [0.1.1](https://github.com/jpe-ai-agents/agent-skills/compare/v0.1.0...v0.1.1) (2026-12-22)
 
 
